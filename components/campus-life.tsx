@@ -4,31 +4,31 @@ import { useState, useEffect, useRef } from "react"
 import Image, { type StaticImageData } from "next/image"
 import { X } from "lucide-react"
 
-import lab from "@/assets/campuslife/lab.jpeg";
-import sport from "@/assets/campuslife/sports.jpeg";
-import sport2 from "@/assets/campuslife/sports2.jpeg";
-import sport3 from "@/assets/campuslife/sports-3.jpeg";
-import sport4 from "@/assets/campuslife/sports11.jpeg";
-import sport5 from "@/assets/campuslife/sports6.jpeg";
-import sport6 from "@/assets/campuslife/sports8.jpeg";
-import campus from "@/assets/campuslife/campus.jpeg";
-import campus2 from "@/assets/campuslife/campus2.jpeg";
-import campus3 from "@/assets/campuslife/campus3.jpeg";
-import events from "@/assets/campuslife/events.jpeg";
-import events2 from "@/assets/campuslife/events2.jpeg";
-import events3 from "@/assets/campuslife/events3.jpeg";
-import events4 from "@/assets/campuslife/events4.jpeg";
-import events5 from "@/assets/campuslife/event5.jpeg";
-import events6 from "@/assets/campuslife/event4.jpeg";
-import learning from "@/assets/campuslife/learning.jpeg";
-import learning2 from "@/assets/campuslife/learning2.jpeg";
-import learning3 from "@/assets/aboutImg1.jpeg";
-import learning4 from "@/assets/aboutImg2.jpeg";
-import learning5 from "@/assets/campuslife/classroom.jpeg";
-import learning6 from "@/assets/campuslife/classroom2.jpeg";
-import spiritual from "@/assets/campuslife/spiritual.jpeg";
-import campus4 from "@/assets/campuslife/campus01.jpeg";
-import campus5 from "@/assets/campuslife/campus02.jpeg";
+import lab from "@/assets/campuslife/lab.jpeg"
+import sport from "@/assets/campuslife/sports.jpeg"
+import sport2 from "@/assets/campuslife/sports2.jpeg"
+import sport3 from "@/assets/campuslife/sports-3.jpeg"
+import sport4 from "@/assets/campuslife/sports11.jpeg"
+import sport5 from "@/assets/campuslife/sports6.jpeg"
+import sport6 from "@/assets/campuslife/sports8.jpeg"
+import campus from "@/assets/campuslife/campus.jpeg"
+import campus2 from "@/assets/campuslife/campus2.jpeg"
+import campus3 from "@/assets/campuslife/campus3.jpeg"
+import events from "@/assets/campuslife/events.jpeg"
+import events2 from "@/assets/campuslife/events2.jpeg"
+import events3 from "@/assets/campuslife/events3.jpeg"
+import events4 from "@/assets/campuslife/events4.jpeg"
+import events5 from "@/assets/campuslife/event5.jpeg"
+import events6 from "@/assets/campuslife/event4.jpeg"
+import learning from "@/assets/campuslife/learning.jpeg"
+import learning2 from "@/assets/campuslife/learning2.jpeg"
+import learning3 from "@/assets/aboutImg1.jpeg"
+import learning4 from "@/assets/aboutImg2.jpeg"
+import learning5 from "@/assets/campuslife/classroom.jpeg"
+import learning6 from "@/assets/campuslife/classroom2.jpeg"
+import spiritual from "@/assets/campuslife/spiritual.jpeg"
+import campus4 from "@/assets/campuslife/campus01.jpeg"
+import campus5 from "@/assets/campuslife/campus02.jpeg"
 
 const galleryImages = [
   {
@@ -38,7 +38,7 @@ const galleryImages = [
   },
   {
     src: sport,
-    alt: "Acheivement of Students in Sports",
+    alt: "Achievement of Students in Sports",
     category: "Sports",
   },
   {
@@ -58,18 +58,13 @@ const galleryImages = [
   },
   {
     src: sport5,
-    alt: "Playground for Kindergarden",
+    alt: "Playground for Kindergarten",
     category: "Sports",
   },
   {
     src: sport6,
     alt: "Cricket Match",
     category: "Sports",
-  },
-  {
-    src: lab,
-    alt: "Science lab experiment",
-    category: "Labs",
   },
   {
     src: campus,
@@ -103,17 +98,17 @@ const galleryImages = [
   },
   {
     src: events,
-    alt: "BlackThunder",
+    alt: "BlackThunder Visit",
     category: "Events",
   },
   {
     src: events5,
-    alt: "Prayer",
+    alt: "Prayer Session",
     category: "Spiritual",
   },
   {
     src: events6,
-    alt: "Vaccination",
+    alt: "Vaccination Program",
     category: "Events",
   },
   {
@@ -138,47 +133,49 @@ const galleryImages = [
   },
   {
     src: learning5,
-    alt: "Class Time",
+    alt: "Interactive Classroom",
     category: "Learning",
   },
   {
     src: learning6,
-    alt: "Class Time",
+    alt: "Class Activities",
     category: "Learning",
   },
   {
     src: spiritual,
-    alt: "Spiritual activity",
+    alt: "Spiritual Activity",
     category: "Spiritual",
   },
   {
     src: campus4,
-    alt: "Campus view",
+    alt: "Campus Garden",
     category: "Campus",
   },
   {
     src: campus5,
-    alt: "Campus view",
+    alt: "School Infrastructure",
     category: "Campus",
-  },
-  {
-    src: spiritual,
-    alt: "Spiritual activity",
-    category: "Spiritual",
-  },
-  {
-    src: spiritual,
-    alt: "Spiritual activity",
-    category: "Spiritual",
   },
 ]
 
-const categories = [ "Learning","Campus", "Sports", "Labs", "Spiritual" ,"Events"]
+const categories = [
+  "Learning",
+  "Campus",
+  "Sports",
+  "Labs",
+  "Spiritual",
+  "Events",
+]
 
 export function CampusLife() {
-  const [activeCategory, setActiveCategory] = useState("Learning")
-  const [selectedImage, setSelectedImage] = useState<StaticImageData | null>(null)
+  const [activeCategory, setActiveCategory] =
+    useState("Learning")
+
+  const [selectedImage, setSelectedImage] =
+    useState<StaticImageData | null>(null)
+
   const sectionRef = useRef<HTMLDivElement>(null)
+
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -188,7 +185,9 @@ export function CampusLife() {
           setIsVisible(true)
         }
       },
-      { threshold: 0.1 }
+      {
+        threshold: 0.1,
+      }
     )
 
     if (sectionRef.current) {
@@ -198,36 +197,69 @@ export function CampusLife() {
     return () => observer.disconnect()
   }, [])
 
-  const filteredImages = activeCategory === "All"
-    ? galleryImages
-    : galleryImages.filter((img) => img.category === activeCategory)
+  const filteredImages =
+    activeCategory === "All"
+      ? galleryImages
+      : galleryImages.filter(
+          (img) => img.category === activeCategory
+        )
 
   return (
-    <section id="campus-life" className="py-20 md:py-28 bg-secondary/50" ref={sectionRef}>
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="campus-life"
+      ref={sectionRef}
+      className="relative overflow-hidden bg-secondary/40 py-16 sm:py-20 lg:py-28"
+    >
+      {/* Background */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute left-0 top-0 h-72 w-72 rounded-full bg-primary/5 blur-3xl sm:h-96 sm:w-96" />
+
+        <div className="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-accent/10 blur-3xl sm:h-96 sm:w-96" />
+
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-size-[22px_22px]" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className={`text-center max-w-3xl mx-auto mb-12 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <div className="inline-flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full mb-4">
-            <span className="text-sm font-medium text-primary">Life at Vimala</span>
+        <div
+          className={`mx-auto mb-10 max-w-3xl text-center transition-all duration-700 sm:mb-14 ${
+            isVisible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-8 opacity-0"
+          }`}
+        >
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2">
+            <span className="text-xs font-semibold text-primary sm:text-sm">
+              Life at Vimala
+            </span>
           </div>
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight text-balance">
+
+          <h2 className="text-balance font-heading text-3xl font-bold leading-tight text-foreground sm:text-4xl lg:text-5xl">
             Campus Life & Gallery
           </h2>
-          <p className="text-muted-foreground text-lg mt-4">
-            Experience the vibrant life at our campus through these glimpses of daily activities.
+
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-lg">
+            Experience the vibrant atmosphere of our campus through
+            academics, sports, events, spirituality, and student life.
           </p>
         </div>
 
         {/* Category Filters */}
-        <div className={`flex flex-wrap justify-center gap-2 mb-10 transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+        <div
+          className={`mb-10 flex flex-wrap items-center justify-center gap-3 transition-all duration-700 delay-200 ${
+            isVisible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-8 opacity-0"
+          }`}
+        >
           {categories.map((category) => (
             <button
               key={category}
               onClick={() => setActiveCategory(category)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:scale-105 ${
+              className={`rounded-full px-4 py-2 text-xs font-semibold transition-all duration-300 hover:scale-105 sm:px-5 sm:text-sm ${
                 activeCategory === category
                   ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30"
-                  : "bg-card text-muted-foreground hover:bg-muted border border-border"
+                  : "border border-border bg-card text-muted-foreground hover:bg-muted"
               }`}
             >
               {category}
@@ -235,52 +267,87 @@ export function CampusLife() {
           ))}
         </div>
 
-        {/* Image Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {filteredImages.map((image, index) => (
-            <button
-              key={index}
-              onClick={() => setSelectedImage(image.src)}
-              className={`relative overflow-hidden rounded-2xl group cursor-pointer transition-all duration-700 ${
-                index === 0 || index === 5 ? "md:col-span-2 md:row-span-2" : ""
-              } ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-              style={{ transitionDelay: `${index * 100}ms` }}
-            >
-              <div className={`relative ${index === 0 || index === 5 ? "h-64 md:h-full min-h-75" : "h-48 md:h-56"}`}>
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-foreground/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-4 left-4 right-4 text-white opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0">
-                  <span className="text-xs bg-primary/80 px-2 py-1 rounded-full">{image.category}</span>
-                  <p className="text-sm font-medium mt-2">{image.alt}</p>
+        {/* Responsive Masonry Grid */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {filteredImages.map((image, index) => {
+            const featured =
+              index === 0 || index === 5
+
+            return (
+              <button
+                key={index}
+                onClick={() => setSelectedImage(image.src)}
+                className={`group relative overflow-hidden rounded-2xl transition-all duration-700 hover:-translate-y-1 ${
+                  featured
+                    ? "sm:col-span-2 sm:row-span-2"
+                    : ""
+                } ${
+                  isVisible
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-8 opacity-0"
+                }`}
+                style={{
+                  transitionDelay: `${index * 80}ms`,
+                }}
+              >
+                <div
+                  className={`relative overflow-hidden ${
+                    featured
+                      ? "h-70 sm:h-full sm:min-h-105"
+                      : "h-65 sm:h-70"
+                  }`}
+                >
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+
+                  {/* Overlay */}
+                  <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-100" />
+
+                  {/* Content */}
+                  <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5">
+                    <span className="inline-flex rounded-full bg-primary/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-white sm:text-xs">
+                      {image.category}
+                    </span>
+
+                    <p className="mt-3 text-sm font-medium leading-relaxed text-white sm:text-base">
+                      {image.alt}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </button>
-          ))}
+              </button>
+            )
+          })}
         </div>
 
         {/* Lightbox */}
         {selectedImage && (
-          <div 
-            className="fixed inset-0 bg-foreground/90 z-50 flex items-center justify-center p-4"
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 backdrop-blur-sm"
             onClick={() => setSelectedImage(null)}
           >
-            <button 
-              className="absolute top-4 right-4 text-white hover:text-accent transition-colors"
+            {/* Close Button */}
+            <button
               onClick={() => setSelectedImage(null)}
+              className="absolute right-4 top-4 z-50 rounded-full bg-white/10 p-2 text-white transition-all duration-300 hover:bg-white/20"
             >
-              <X className="h-8 w-8" />
+              <X className="h-6 w-6 sm:h-8 sm:w-8" />
             </button>
-            <div className="relative w-full max-w-4xl h-[80vh]">
+
+            {/* Image */}
+            <div
+              className="relative h-[75vh] w-full max-w-6xl"
+              onClick={(e) => e.stopPropagation()}
+            >
               <Image
                 src={selectedImage}
-                alt="Gallery image"
+                alt="Gallery Image"
                 fill
                 className="object-contain"
+                priority
               />
             </div>
           </div>

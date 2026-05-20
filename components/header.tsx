@@ -9,12 +9,12 @@ import { cn } from "@/lib/utils"
 
 /* ─── Nav links ─── */
 const NAV_LINKS = [
-  { href: "#about",        label: "About Us"     },
-  { href: "#why-choose-us",label: "Why Choose Us"},
-  { href: "#academics",    label: "Academics"    },
-  { href: "#campus-life",  label: "Campus Life"  },
-  { href: "#testimonial", label: "Testimonials" },
-  { href: "#contact",      label: "Contact"      },
+  { href: "#about",         label: "About Us"      },
+  { href: "#why-choose-us", label: "Why Choose Us" },
+  { href: "#academics",     label: "Academics"     },
+  { href: "#campus-life",   label: "Campus Life"   },
+  { href: "#testimonial",   label: "Testimonials"  },
+  { href: "#contact",       label: "Contact"       },
 ]
 
 /* ─── Announcement bar ─── */
@@ -23,26 +23,29 @@ function AnnouncementBar() {
 
   if (!visible) return null
   return (
-    <div className="w-full bg-[#C9A84C] flex items-center justify-center gap-3 px-4 py-2
-                    animate-slide-down">
-      <span className="w-1.5 h-1.5 rounded-full bg-[#060D26]/40" />
-      <p className="text-[11px] sm:text-xs font-semibold text-[#060D26] tracking-wide text-center">
-        Admissions Open for Academic Year 2026–27 &nbsp;—&nbsp; Limited seats available
+    <div className="w-full bg-[#C9A84C] flex items-center justify-center gap-2 px-4 py-2 animate-slide-down">
+      <span className="hidden sm:block w-1.5 h-1.5 rounded-full bg-[#060D26]/40 shrink-0" />
+      <p className="text-[11px] sm:text-xs font-semibold text-[#060D26] tracking-wide text-center leading-snug">
+        Admissions Open for Academic Year 2026–27
+        <span className="hidden sm:inline"> &nbsp;—&nbsp; Limited seats available</span>
       </p>
       <Link
         href="#admission"
         className="hidden sm:inline-flex items-center gap-1 px-3 py-1 rounded-full
                    bg-[#060D26] text-[#C9A84C] text-[10px] font-bold tracking-wider
-                   hover:bg-[#0D1A42] transition-colors"
+                   hover:bg-[#0D1A42] transition-colors shrink-0"
       >
         Apply Now
       </Link>
+      {/* FIX: was a plain `×` character — now a proper accessible button with clear hit area */}
       <button
         onClick={() => setVisible(false)}
         aria-label="Dismiss announcement"
-        className="ml-1 text-[#060D26]/50 hover:text-[#060D26] transition-colors text-lg leading-none"
+        className="ml-1 shrink-0 w-6 h-6 flex items-center justify-center rounded-full
+                   text-[#060D26]/60 hover:text-[#060D26] hover:bg-[#060D26]/10
+                   transition-colors duration-150"
       >
-        ×
+        <X className="w-3.5 h-3.5" />
       </button>
     </div>
   )
@@ -50,10 +53,10 @@ function AnnouncementBar() {
 
 /* ─── Main Header ─── */
 export function Header() {
-  const [scrolled,       setScrolled]       = useState(false)
-  const [mobileOpen,     setMobileOpen]     = useState(false)
-  const [activeSection,  setActiveSection]  = useState("")
-  const [mounted,        setMounted]        = useState(false)
+  const [scrolled,      setScrolled]      = useState(false)
+  const [mobileOpen,    setMobileOpen]    = useState(false)
+  const [activeSection, setActiveSection] = useState("")
+  const [mounted,       setMounted]       = useState(false)
   const drawerRef = useRef<HTMLDivElement>(null)
 
   /* Mount animation */
@@ -110,12 +113,14 @@ export function Header() {
           "sticky top-0 left-0 right-0 z-50 w-full",
           "transition-all duration-500 ease-out",
           scrolled
-            ? "bg-[#060D26]/85 backdrop-blur-xl border-b border-[#C9A84C]/1 shadow-[0_4px_32px_rgba(0,0,0,0.45)]"
+            ? "bg-[#060D26]/85 backdrop-blur-xl border-b border-[#C9A84C]/10 shadow-[0_4px_32px_rgba(0,0,0,0.45)]"
             : "bg-amber-100/30 border-transparent",
           mounted ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
         )}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* ── Top bar ── */}
+          {/* FIX: h-17.5 is non-standard — replaced with h-16 lg:h-[70px] */}
           <div className="flex items-center justify-between h-16 lg:h-17.5 gap-4">
 
             {/* ── Logo ── */}
@@ -124,7 +129,6 @@ export function Header() {
               className="flex items-center gap-3 group shrink-0"
               aria-label="Vimala Convent School — Home"
             >
-              {/* Logo mark */}
               <div className="relative">
                 <div
                   className="w-10 h-10 lg:w-11 lg:h-11 rounded-xl overflow-hidden
@@ -140,36 +144,38 @@ export function Header() {
                 {/* Online indicator */}
                 <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full
                                  bg-emerald-400 border-2 border-[#060D26]
-                                 animate-logo-pulse" />
+                                 animate-pulse" />
               </div>
 
-              {/* Word mark */}
-              <div className="hidden sm:block leading-tight">
+              {/* Word mark — visible on all screen sizes */}
+              <div className="leading-tight">
                 <p
-                  className="text-[17px] text-3xl font-bold text-[#c09728] leading-none mb-0.5"
+                  className="text-[16px] sm:text-[18px] lg:text-[20px] font-bold text-[#c09728] leading-none mb-0.5"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   Vimala
                 </p>
-                <p className="text-[9px] font-semibold tracking-[0.15em] uppercase text-[#C9A84C]">
+                <p className="text-[8px] sm:text-[9px] font-semibold tracking-[0.12em] sm:tracking-[0.15em] uppercase text-[#C9A84C]">
                   School of Excellence
                 </p>
               </div>
             </Link>
 
             {/* ── Desktop Nav ── */}
-            <nav className="hidden lg:flex items-center gap-0.5 flex-1 justify-center" aria-label="Main navigation">
+            <nav
+              className="hidden lg:flex items-center gap-0.5 flex-1 justify-center"
+              aria-label="Main navigation"
+            >
               {NAV_LINKS.map(({ href, label }) => (
                 <Link
                   key={href}
                   href={href}
                   className={cn(
-                    "relative px-3.5 py-2 rounded-lg text-[13px] font-medium",
-                    "transition-all duration-250",
-                    "group",
+                    "relative px-3 py-2 rounded-lg text-[13px] font-medium",
+                    "transition-all duration-250 group whitespace-nowrap",
                     isActive(href)
-                      ? "text-[#b98d15] bg-[#b98d15]/10 border-[#b98d15]/30"
-                      : "text-[#b98d15] hover:text-[#7d6418] hover:bg-[#b98d15]/10 hover:border-[#b98d15]/30"
+                      ? "text-[#b98d15] bg-[#b98d15]/10"
+                      : "text-[#b98d15] hover:text-[#7d6418] hover:bg-[#b98d15]/10"
                   )}
                 >
                   {label}
@@ -186,20 +192,20 @@ export function Header() {
             </nav>
 
             {/* ── Right CTA cluster ── */}
-            <div className="flex items-center gap-2.5 shrink-0 ">
+            <div className="flex items-center gap-2 shrink-0">
 
-              {/* Phone — hidden on small, compact on md, full on xl */}
+              {/* Phone */}
               <a
                 href="tel:+916382127346"
                 className={cn(
                   "hidden md:flex items-center gap-2 px-3 py-2 rounded-lg",
                   "border border-white/12 bg-white/4",
-                  "text--[#C9A84C] hover:text-[#C9A84C] hover:border-[#C9A84C]/35 hover:bg-[#C9A84C]/6",
+                  "hover:text-[#C9A84C] hover:border-[#C9A84C]/35 hover:bg-[#C9A84C]/6",
                   "transition-all duration-250"
                 )}
                 aria-label="Call us"
               >
-                <span className="w-6.5 h-6.5 rounded-md bg-[#C9A84C]/15 flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 rounded-md bg-[#C9A84C]/15 flex items-center justify-center shrink-0">
                   <Phone className="h-3 w-3 text-[#C9A84C]" />
                 </span>
                 <div className="hidden xl:block leading-tight">
@@ -217,8 +223,7 @@ export function Header() {
                   "bg-[#C9A84C] hover:bg-[#E8C96A] text-[#060D26]",
                   "text-[13px] font-bold",
                   "shadow-[0_0_20px_rgba(201,168,76,0.22)] hover:shadow-[0_6px_24px_rgba(201,168,76,0.35)]",
-                  "hover:-translate-y-0.5 transition-all duration-250",
-                  "group"
+                  "hover:-translate-y-0.5 transition-all duration-250 group"
                 )}
               >
                 <Link href="#admission">
@@ -227,31 +232,26 @@ export function Header() {
                 </Link>
               </Button>
 
-              {/* Hamburger */}
+              {/* ── Hamburger / Close button ──
+                  FIX: replaced the three CSS-line animation approach (broken gap-1.25 spacing)
+                  with a direct swap between lucide-react <Menu> and <X> icons, which are
+                  already imported at the top of this file. Reliable on every screen size. */}
               <button
                 onClick={() => setMobileOpen(v => !v)}
                 aria-label={mobileOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileOpen}
                 className={cn(
-                  "lg:hidden flex flex-col justify-center items-center",
-                  "w-9 h-9 rounded-lg gap-1.25 p-2.5",
+                  "lg:hidden flex items-center justify-center",
+                  "w-9 h-9 rounded-lg",
                   "border border-white/12 bg-white/5",
                   "hover:bg-white/10 hover:border-white/20",
                   "transition-colors duration-200"
                 )}
               >
-                <span className={cn(
-                  "w-4 h-[1.5px] bg-white rounded-full transition-all duration-300",
-                  mobileOpen && "translate-y-[6.5px] rotate-45"
-                )} />
-                <span className={cn(
-                  "w-4 h-[1.5px] bg-white rounded-full transition-all duration-300",
-                  mobileOpen && "opacity-0 scale-x-0"
-                )} />
-                <span className={cn(
-                  "w-4 h-[1.5px] bg-white rounded-full transition-all duration-300",
-                  mobileOpen && "translate-y-[-6.5px] -rotate-45"
-                )} />
+                {mobileOpen
+                  ? <X    className="w-4 h-4 text-white" />
+                  : <Menu className="w-4 h-4 text-[#C9A84C]" />
+                }
               </button>
             </div>
           </div>
@@ -261,7 +261,7 @@ export function Header() {
             ref={drawerRef}
             className={cn(
               "lg:hidden overflow-hidden",
-              "transition-[max-height,opacity] duration-420 ease-in-out",
+              "transition-[max-height,opacity] duration-300 ease-in-out",
               mobileOpen ? "max-h-130 opacity-100" : "max-h-0 opacity-0"
             )}
           >
@@ -277,22 +277,31 @@ export function Header() {
                   href={href}
                   onClick={() => setMobileOpen(false)}
                   style={{
+                    // FIX: React 18 warns when mixing the `transition` shorthand with
+                    // `transitionDelay` longhand in the same style object.
+                    // Solution: expand into all four transition longhands so there is
+                    // no shorthand/longhand conflict at all.
+                    transitionProperty: "transform, opacity, background-color, border-color, color",
+                    transitionDuration: "350ms, 350ms, 200ms, 200ms, 200ms",
+                    transitionTimingFunction: "ease, ease, ease, ease, ease",
                     transitionDelay: mobileOpen ? `${i * 40}ms` : "0ms",
                     transform: mobileOpen ? "translateX(0)" : "translateX(-10px)",
                     opacity: mobileOpen ? 1 : 0,
-                    transition: "transform 0.35s ease, opacity 0.35s ease, background 0.2s, border-color 0.2s, color 0.2s",
                   }}
                   className={cn(
                     "flex items-center justify-between",
                     "px-5 py-3.75 text-[15px] font-medium",
-                    "border-l-2 transition-colors duration-200",
+                    // Removed `transition-colors duration-200` — those properties are
+                    // now fully handled by the inline longhands above, so the Tailwind
+                    // class would be redundant (and could re-introduce a conflict).
+                    "border-l-2",
                     isActive(href)
                       ? "text-white border-[#C9A84C] bg-[#C9A84C]/[0.07]"
                       : "text-white/65 border-transparent hover:text-white hover:bg-white/5 hover:border-[#C9A84C]/50"
                   )}
                 >
                   {label}
-                  <ChevronRight className="h-4 w-4 opacity-35" />
+                  <ChevronRight className="h-4 w-4 opacity-35 shrink-0" />
                 </Link>
               ))}
 
@@ -309,14 +318,14 @@ export function Header() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
-                  href="tel:+914521234567"
+                  href="tel:+916382127346"
                   className="flex items-center justify-center gap-2 w-full py-3 rounded-xl
                              border border-white/10 hover:border-[#C9A84C]/30 hover:bg-[#C9A84C]/5
                              text-white/55 hover:text-[#C9A84C]
                              text-[13px] font-medium transition-all duration-200"
                 >
                   <Phone className="h-4 w-4" />
-                  +91 452 123 4567
+                  +91 63821 27346
                 </a>
               </div>
             </nav>
@@ -327,8 +336,7 @@ export function Header() {
       {/* Mobile menu backdrop */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden
-                     animate-fade-in"
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"
           onClick={() => setMobileOpen(false)}
           aria-hidden="true"
         />

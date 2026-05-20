@@ -63,8 +63,11 @@ export function About() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative  py-5 md:py-36 overflow-hidden bg-white"
+      className="relative pt-16 pb-20 md:pt-24 md:pb-36 overflow-hidden bg-white -mt-px border-none outline-none"
     >
+      {/* Top flush cover — eliminates any subpixel seam from the section above */}
+      <div className="pointer-events-none absolute top-0 left-0 right-0 h-px bg-white" />
+
       {/* Bottom-only gradient fade */}
       <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-48 bg-linear-to-t from-primary/8 via-primary/4 to-transparent" />
 
@@ -76,7 +79,7 @@ export function About() {
 
         {/* Section label */}
         <div
-          className={`flex justify-center mb-16 transition-all duration-700 ${
+          className={`flex justify-center mb-12 md:mb-16 transition-all duration-700 ${
             inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
@@ -94,11 +97,14 @@ export function About() {
               inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-12"
             }`}
           >
+            {/* Dot pattern bg */}
             <div className="absolute inset-0 -m-4 rounded-3xl bg-[radial-gradient(circle_at_1px_1px,rgba(0,0,0,0.04)_1px,transparent_0)] bg-size-[24px_24px]" />
 
-            <div className="relative grid grid-cols-2 gap-4">
-              <div className="space-y-4">
-                <div className="relative h-56 md:h-72 rounded-2xl overflow-hidden shadow-2xl ring-1 ring-black/5 group">
+            {/* Mosaic grid — extra right padding on md+ to make room for the stats strip */}
+            <div className="relative grid grid-cols-2 gap-3 sm:gap-4 pb-10 sm:pb-12 md:mr-28 lg:mr-32">
+              {/* Column 1 */}
+              <div className="space-y-3 sm:space-y-4">
+                <div className="relative h-44 xs:h-52 sm:h-64 md:h-72 rounded-2xl overflow-hidden shadow-2xl ring-1 ring-black/5 group">
                   <Image
                     src={img1.src}
                     alt="Students studying"
@@ -107,7 +113,7 @@ export function About() {
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 </div>
-                <div className="relative h-36 md:h-44 rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/5 group">
+                <div className="relative h-28 xs:h-32 sm:h-40 md:h-44 rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/5 group">
                   <Image
                     src={img4.src}
                     alt="Teacher with students"
@@ -118,8 +124,9 @@ export function About() {
                 </div>
               </div>
 
-              <div className="pt-10 space-y-4">
-                <div className="relative h-36 md:h-44 rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/5 group">
+              {/* Column 2 — offset down */}
+              <div className="pt-8 sm:pt-10 space-y-3 sm:space-y-4">
+                <div className="relative h-28 xs:h-32 sm:h-40 md:h-44 rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/5 group">
                   <Image
                     src={img2.src}
                     alt="Graduation ceremony"
@@ -128,7 +135,7 @@ export function About() {
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 </div>
-                <div className="relative h-56 md:h-72 rounded-2xl overflow-hidden shadow-2xl ring-1 ring-black/5 group">
+                <div className="relative h-44 xs:h-52 sm:h-64 md:h-72 rounded-2xl overflow-hidden shadow-2xl ring-1 ring-black/5 group">
                   <Image
                     src={img3.src}
                     alt="Library"
@@ -140,28 +147,50 @@ export function About() {
               </div>
             </div>
 
-            {/* Floating Est. badge */}
+            {/* Floating Est. badge — centered below mosaic */}
             <div
-              className={`absolute -bottom-6 left-1/2 -translate-x-1/2 z-10 transition-all duration-700 delay-500 ${
+              className={`absolute bottom-0 left-1/2 -translate-x-1/2 z-10 transition-all duration-700 delay-500 ${
                 inView ? "opacity-100 scale-100" : "opacity-0 scale-75"
               }`}
             >
-              <div className="relative bg-white rounded-2xl px-6 py-3 shadow-2xl ring-1 ring-black/5 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shrink-0">
-                  <Award className="h-5 w-5 text-white" />
+              <div className="relative bg-white rounded-2xl px-5 py-3 shadow-2xl ring-1 ring-black/5 flex items-center gap-3 whitespace-nowrap">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-primary flex items-center justify-center shrink-0">
+                  <Award className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
                 </div>
                 <div>
                   <p className="text-xs font-medium text-muted-foreground leading-none mb-0.5">Established</p>
-                  <p className="font-bold text-lg leading-none text-foreground">1985</p>
+                  <p className="font-bold text-base sm:text-lg leading-none text-foreground">1985</p>
                 </div>
               </div>
             </div>
 
-            {/* Stats strip */}
+            {/* Stats strip — absolutely positioned on md+, inline row on small screens */}
+            {/* Mobile/tablet: horizontal strip below the mosaic */}
             <div
-              className={`absolute -right-4 top-1/2 -translate-y-1/2 z-10 flex flex-col gap-3 transition-all duration-700 delay-300 ${
-                inView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"
-              }`}
+              className={`
+                mt-16 flex flex-row justify-center gap-3 md:hidden
+                transition-all duration-700 delay-300
+                ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}
+              `}
+            >
+              {stats.map((s, i) => (
+                <div
+                  key={i}
+                  className="bg-white/90 rounded-xl px-4 py-3 shadow-lg ring-1 ring-black/5 text-center flex-1 max-w-27.5"
+                >
+                  <p className="font-bold text-lg text-primary leading-none">{s.value}</p>
+                  <p className="text-[11px] text-muted-foreground mt-1 leading-tight">{s.label}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop: vertical strip on the right edge */}
+            <div
+              className={`
+                hidden md:flex absolute -right-4 top-1/2 -translate-y-1/2 z-10 flex-col gap-3
+                transition-all duration-700 delay-300
+                ${inView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"}
+              `}
             >
               {stats.map((s, i) => (
                 <div
@@ -182,7 +211,7 @@ export function About() {
             }`}
           >
             <div>
-              <h2 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.1] tracking-tight">
+              <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.1] tracking-tight">
                 Empowering{" "}
                 <span className="relative inline-block">
                   <span className="relative z-10 text-primary">Minds,</span>
@@ -198,16 +227,16 @@ export function About() {
             </div>
 
             <div className="space-y-4">
-              <p className="text-muted-foreground text-lg leading-relaxed">
+              <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
                 For over <strong className="font-semibold text-foreground">Four decades</strong>, Vimala School has been a beacon of quality education rooted in Christian values — nurturing not just academic excellence, but the complete development of every child: spiritually, morally, and intellectually.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
                 Our dedicated faculty, state-of-the-art facilities, and a curriculum crafted for holistic growth ensure every student graduates as a confident, compassionate, and responsible citizen ready to make a positive impact on the world.
               </p>
             </div>
 
             {/* Values cards */}
-            <div className="grid sm:grid-cols-3 gap-4 pt-2">
+            <div className="grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 gap-3 sm:gap-4 pt-2">
               {values.map((v, i) => {
                 const Icon = v.icon
                 const isActive = activeValue === i
@@ -217,31 +246,27 @@ export function About() {
                     onMouseEnter={() => setActiveValue(i)}
                     onMouseLeave={() => setActiveValue(null)}
                     className={`
-                      relative group cursor-default rounded-2xl border p-5 flex flex-col gap-3
+                      relative group cursor-default rounded-2xl border p-4 sm:p-5 flex flex-col gap-3
                       transition-all duration-300 ease-out overflow-hidden
                       ${isActive
-                        ? "border-primary/30 shadow-xl -translate-y-1 bg-white "
+                        ? "border-primary/30 shadow-xl -translate-y-1 bg-white"
                         : "border-border bg-white hover:border-primary/20 hover:shadow-lg hover:-translate-y-0.5"
                       }
                     `}
                   >
                     <div
-                      className={`absolute inset-0 bg-linear-to-br ${v.color} opacity-20 transition-opacity duration-300 `}
+                      className={`absolute inset-0 bg-linear-to-br ${v.color} opacity-20 transition-opacity duration-300`}
                     />
                     <div
-                      className={`w-11 h-11 rounded-xl ${v.bg} flex items-center justify-center transition-transform duration-300 ${
+                      className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl ${v.bg} flex items-center justify-center transition-transform duration-300 ${
                         isActive ? "scale-110" : ""
                       }`}
                     >
-                      <Icon className={`h-5 w-5 ${v.iconColor}`} />
+                      <Icon className={`h-4 w-4 sm:h-5 sm:w-5 ${v.iconColor}`} />
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground text-sm">{v.title}</h3>
-                      <p
-                        className={`text-xs text-muted-foreground mt-1 leading-relaxed transition-all duration-300 overflow-hidden ${
-                          isActive ? "max-h-20 opacity-100" : "max-h-0 opacity-0 sm:max-h-20 sm:opacity-100"
-                        }`}
-                      >
+                      <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                         {v.desc}
                       </p>
                     </div>
@@ -256,17 +281,14 @@ export function About() {
                 inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}
             >
-              {/* <button className="bg-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold text-sm shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
-                Discover Our Story
-              </button> */}
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <div className="flex -space-x-2">
                   {[...Array(3)].map((_, i) => (
                     <div
                       key={i}
-                      className="w-8 h-8 rounded-full bg-linear-to-br from-primary/20 to-primary/40 ring-2 ring-white flex items-center justify-center"
+                      className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-linear-to-br from-primary/20 to-primary/40 ring-2 ring-white flex items-center justify-center"
                     >
-                      <Users className="h-3.5 w-3.5 text-primary" />
+                      <Users className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-primary" />
                     </div>
                   ))}
                 </div>

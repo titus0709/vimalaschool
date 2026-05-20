@@ -1,34 +1,41 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { FileText, UserCheck, ClipboardCheck, GraduationCap } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import Link from "next/link"
+import {
+  FileText,
+  UserCheck,
+  ClipboardCheck,
+  GraduationCap,
+} from "lucide-react"
 
 const steps = [
   {
     step: 1,
     icon: FileText,
     title: "Submit Inquiry",
-    description: "Fill out the online inquiry form or visit our admission office to express your interest.",
+    description:
+      "Fill out the online inquiry form or visit our admission office to express your interest.",
   },
   {
     step: 2,
     icon: UserCheck,
     title: "Entrance Assessment",
-    description: "Schedule and complete the age-appropriate entrance assessment for your child.",
+    description:
+      "Schedule and complete the age-appropriate entrance assessment for your child.",
   },
   {
     step: 3,
     icon: ClipboardCheck,
     title: "Document Verification",
-    description: "Submit required documents including birth certificate, previous school records, and photographs.",
+    description:
+      "Submit required documents including birth certificate, previous school records, and photographs.",
   },
   {
     step: 4,
     icon: GraduationCap,
     title: "Welcome to Vimala!",
-    description: "Complete fee payment, collect your ID and join the Vimala family.",
+    description:
+      "Complete fee payment, collect your ID and join the Vimala family.",
   },
 ]
 
@@ -43,7 +50,9 @@ export function AdmissionProcess() {
           setIsVisible(true)
         }
       },
-      { threshold: 0.2 }
+      {
+        threshold: 0.2,
+      }
     )
 
     if (sectionRef.current) {
@@ -54,57 +63,93 @@ export function AdmissionProcess() {
   }, [])
 
   return (
-    <section id="admission" className="py-20 md:py-28 bg-primary" ref={sectionRef}>
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="admission"
+      ref={sectionRef}
+      className="relative overflow-hidden bg-primary py-16 sm:py-20 lg:py-28"
+    >
+      {/* Background Effects */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute left-0 top-0 h-72 w-72 rounded-full bg-white/5 blur-3xl sm:h-96 sm:w-96" />
+        <div className="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-accent/10 blur-3xl sm:h-96 sm:w-96" />
+
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-size-[22px_22px]" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <div className="inline-flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full mb-4">
-            <span className="text-sm font-medium text-white">Simple Process</span>
+        <div
+          className={`mx-auto mb-14 max-w-3xl text-center transition-all duration-700 sm:mb-16 ${
+            isVisible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-8 opacity-0"
+          }`}
+        >
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 backdrop-blur-sm">
+            <span className="text-xs font-semibold tracking-wide text-white sm:text-sm">
+              Simple Process
+            </span>
           </div>
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight text-balance">
+
+          <h2 className="text-balance font-heading text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
             Admission Process
           </h2>
-          <p className="text-white/80 text-lg mt-4">
-            Join Vimala School in four simple steps.
+
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base lg:text-lg">
+            Join Vimala School in four simple and easy steps designed
+            to make the admission experience smooth for parents and
+            students.
           </p>
         </div>
 
-        {/* Timeline */}
+        {/* Timeline Wrapper */}
         <div className="relative">
-          {/* Connection Line */}
-          <div className="hidden md:block absolute top-24 left-0 right-0 h-0.5 bg-white/20" />
-          
-          <div className="grid md:grid-cols-4 gap-8 relative">
+          {/* Desktop Connection Line */}
+          <div className="absolute left-0 right-0 top-20 hidden h-0.5 bg-white/15 md:block lg:top-24" />
+
+          {/* Steps */}
+          <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((item, index) => (
-              <div 
-                key={item.step} 
-                className={`relative transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-                style={{ transitionDelay: `${index * 150}ms` }}
+              <div
+                key={item.step}
+                className={`relative transition-all duration-700 ${
+                  isVisible
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-8 opacity-0"
+                }`}
+                style={{
+                  transitionDelay: `${index * 150}ms`,
+                }}
               >
-                {/* Step Number */}
                 <div className="flex flex-col items-center">
-                  <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg mb-6 relative z-10 hover:scale-110 transition-transform duration-300 group">
-                    <item.icon className="h-7 w-7 text-primary group-hover:scale-110 transition-transform" />
+                  {/* Icon Circle */}
+                  <div className="group relative z-10 mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-xl transition-all duration-300 hover:scale-110 sm:h-18 sm:w-18 lg:h-20 lg:w-20">
+                    <item.icon className="h-7 w-7 text-primary transition-transform duration-300 group-hover:scale-110 sm:h-8 sm:w-8" />
                   </div>
-                  
-                  {/* Content Card */}
-                  <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center w-full hover:bg-white/20 transition-colors duration-300">
-                    <div className="inline-flex items-center justify-center w-8 h-8 bg-accent text-accent-foreground rounded-full text-sm font-bold mb-3">
+
+                  {/* Card */}
+                  <div className="w-full rounded-3xl border border-white/10 bg-white/10 p-5 text-center backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/15 hover:shadow-2xl sm:p-6">
+                    {/* Step Number */}
+                    <div className="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground shadow-md">
                       {item.step}
                     </div>
-                    <h3 className="font-heading text-lg font-bold text-white mb-2">
+
+                    {/* Title */}
+                    <h3 className="text-lg font-bold text-white sm:text-xl">
                       {item.title}
                     </h3>
-                    <p className="text-white/70 text-sm leading-relaxed">
+
+                    {/* Description */}
+                    <p className="mt-3 text-sm leading-relaxed text-white/70 sm:text-[15px]">
                       {item.description}
                     </p>
                   </div>
                 </div>
 
-                {/* Arrow for mobile */}
+                {/* Mobile Vertical Line */}
                 {index < steps.length - 1 && (
-                  <div className="md:hidden flex justify-center my-4">
-                    <div className="w-0.5 h-8 bg-white/20" />
+                  <div className="flex justify-center py-4 md:hidden">
+                    <div className="h-10 w-0.5 rounded-full bg-white/20" />
                   </div>
                 )}
               </div>
@@ -112,19 +157,30 @@ export function AdmissionProcess() {
           </div>
         </div>
 
-        {/* CTA */}
-        {/* <div className={`text-center mt-12 transition-all duration-700 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+        {/* Optional CTA */}
+        {/*
+        <div
+          className={`mt-14 text-center transition-all duration-700 delay-500 ${
+            isVisible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-8 opacity-0"
+          }`}
+        >
           <Button
             asChild
             size="lg"
-            className="bg-white text-primary hover:bg-white/90 font-semibold text-lg px-8 hover:scale-105 transition-transform duration-300"
+            className="bg-white px-8 text-lg font-semibold text-primary transition-transform duration-300 hover:scale-105 hover:bg-white/90"
           >
-            <Link href="#contact">Start Your Application</Link>
+            <Link href="#contact">
+              Start Your Application
+            </Link>
           </Button>
-          <p className="text-white/60 text-sm mt-4">
+
+          <p className="mt-4 text-sm text-white/60">
             Admissions open for the academic year 2026-27
           </p>
-        </div> */}
+        </div>
+        */}
       </div>
     </section>
   )

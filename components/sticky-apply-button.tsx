@@ -20,11 +20,11 @@ export function StickyApplyButton() {
   if (!isVisible) return null
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-border p-4 md:hidden">
-      <Button asChild className="w-full bg-primary hover:bg-primary/90 h-12">
+    <div className="fixed bottom-0 left-0 right-0 z-40 shadow-2xl p-4 md:hidden ">
+      <Button asChild className="w-full bg-primary hover:bg-primary/90 h-12 rounded-full flex items-center justify-center text-white font-medium text-sm transition-all duration-200">
         <Link href="#admission">
           Apply Now
-          <ArrowRight className="ml-2 h-4 w-4" />
+          <ArrowRight className="ml-2 h-4 w-4 animate-shimmer" />
         </Link>
       </Button>
     </div>
