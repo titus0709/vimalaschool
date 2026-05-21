@@ -197,6 +197,23 @@ export function CampusLife() {
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+  if (selectedImage) {
+    // Disable background scroll
+    document.body.style.overflow = "hidden";
+    document.body.style.touchAction = "none";
+  } else {
+    // Re-enable scroll
+    document.body.style.overflow = "auto";
+    document.body.style.touchAction = "auto";
+  }
+
+  return () => {
+    document.body.style.overflow = "auto";
+    document.body.style.touchAction = "auto";
+  };
+}, [selectedImage]);
+
   const filteredImages =
     activeCategory === "All"
       ? galleryImages
@@ -324,34 +341,35 @@ export function CampusLife() {
         </div>
 
         {/* Lightbox */}
-        {selectedImage && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 backdrop-blur-sm"
-            onClick={() => setSelectedImage(null)}
-          >
-            {/* Close Button */}
-            <button
-              onClick={() => setSelectedImage(null)}
-              className="absolute right-4 top-4 z-50 rounded-full bg-white/10 p-2 text-white transition-all duration-300 hover:bg-white/20"
-            >
-              <X className="h-6 w-6 sm:h-8 sm:w-8" />
-            </button>
-
-            {/* Image */}
+          {selectedImage && (
             <div
-              className="relative h-[75vh] w-full max-w-6xl"
-              onClick={(e) => e.stopPropagation()}
+              className="fixed inset-0 z-999 flex touch-none items-center justify-center overflow-hidden bg-black/95 p-3 sm:p-4 backdrop-blur-sm"
+              onClick={() => setSelectedImage(null)}
             >
-              <Image
-                src={selectedImage}
-                alt="Gallery Image"
-                fill
-                className="object-contain"
-                priority
-              />
+              <div
+                className="relative h-[78vh] w-full max-w-6xl"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {/* Mobile/Desktop Close Button */}
+                <button
+                  onClick={() => setSelectedImage(null)}
+                  className="absolute right-3 top-3 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-black/80 sm:right-4 sm:top-4"
+                  aria-label="Close image"
+                >
+                  <X className="h-6 w-6" />
+                </button>
+
+                {/* Image */}
+                <Image
+                  src={selectedImage}
+                  alt="Gallery Image"
+                  fill
+                  className="object-contain rounded-xl"
+                  priority
+                />
+              </div>
             </div>
-          </div>
-        )}
+          )}
       </div>
     </section>
   )

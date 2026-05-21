@@ -4,7 +4,8 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Phone,
-  MessageCircle,
+   MessageCircle,
+  CheckCircle2,
   MapPin,
   Mail,
   Navigation,
@@ -12,6 +13,7 @@ import {
   GraduationCap,
   ShieldCheck,
   Users,
+   
 } from "lucide-react";
 
 import grid from "@/assets/paper-grid-texture-notebook-page.png";
@@ -48,12 +50,20 @@ export function ContactAdmissions() {
     });
   };
 
-  const handleWhatsAppSubmit = (
-    e: React.FormEvent<HTMLFormElement>
-  ) => {
-    e.preventDefault();
+  const [isSubmitting, setIsSubmitting] =
+  useState(false);
 
-    const message = `Hello Vimala Matric Higher Secondary School,
+const [isSubmitted, setIsSubmitted] =
+  useState(false);
+
+ const handleWhatsAppSubmit = async (
+  e: React.FormEvent<HTMLFormElement>
+) => {
+  e.preventDefault();
+
+  setIsSubmitting(true);
+
+  const message = `Hello Vimala Matric Higher Secondary School,
 
 Parent Name: ${formData.parentName}
 Student Name: ${formData.studentName}
@@ -62,12 +72,34 @@ Phone Number: ${formData.phone}
 
 I would like to inquire about admissions.`;
 
-    const whatsappURL = `https://wa.me/917810084349?text=${encodeURIComponent(
-      message
-    )}`;
+  const whatsappURL = `https://wa.me/917810084349?text=${encodeURIComponent(
+    message
+  )}`;
 
-    window.open(whatsappURL, "_blank");
-  };
+  // Fake loading animation
+  await new Promise((resolve) =>
+    setTimeout(resolve, 1800)
+  );
+
+  setIsSubmitting(false);
+  setIsSubmitted(true);
+
+  // Reset form
+  setFormData({
+    parentName: "",
+    studentName: "",
+    className: "",
+    phone: "",
+  });
+
+  // Open WhatsApp
+  window.open(whatsappURL, "_blank");
+
+  // Return button back to normal
+  setTimeout(() => {
+    setIsSubmitted(false);
+  }, 3000);
+};
 
   return (
     <section
@@ -417,13 +449,40 @@ I would like to inquire about admissions.`;
                   </div>
 
                   {/* Submit */}
-                  <button
-                    type="submit"
-                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-green-600 px-6 py-4 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl"
-                  >
-                    <MessageCircle className="h-5 w-5" />
-                    Submit Inquiry On WhatsApp
-                  </button>
+                  
+                  <motion.button
+  whileTap={{ scale: 0.98 }}
+  whileHover={{ scale: 1.01 }}
+  disabled={isSubmitting}
+  type="submit"
+  className={`relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-2xl px-6 py-4 text-sm font-bold text-white shadow-lg transition-all duration-300 ${
+    isSubmitted
+      ? "bg-emerald-600"
+      : "bg-green-600 hover:shadow-xl"
+  }`}
+>
+  {/* Loading State */}
+  {isSubmitting ? (
+    <>
+      <div className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+
+      <span>Submitting Inquiry...</span>
+    </>
+  ) : isSubmitted ? (
+    <>
+      <CheckCircle2 className="h-5 w-5 animate-bounce" />
+
+      <span>Inquiry Submitted</span>
+    </>
+  ) : (
+    <>
+      <MessageCircle className="h-5 w-5" />
+
+      <span>Submit Inquiry On WhatsApp</span>
+    </>
+  )}
+</motion.button>
+
                 </form>
               </div>
             </div>

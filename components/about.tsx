@@ -149,11 +149,11 @@ export function About() {
 
             {/* Floating Est. badge — centered below mosaic */}
             <div
-              className={`absolute bottom-0 left-1/2 -translate-x-1/2 z-10 transition-all duration-700 delay-500 ${
+              className={`absolute bottom-40 left-1/2 -translate-x-1/2 z-10 transition-all duration-700 delay-500 lg:absolute lg:bottom-0 lg:left-1/2${
                 inView ? "opacity-100 scale-100" : "opacity-0 scale-75"
               }`}
             >
-              <div className="relative bg-white rounded-2xl px-5 py-3 shadow-2xl ring-1 ring-black/5 flex items-center gap-3 whitespace-nowrap">
+              <div className="relative bg-white/70 rounded-2xl px-5 py-3 shadow-2xl ring-1 ring-black/5 flex items-center gap-3 whitespace-nowrap">
                 <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-primary flex items-center justify-center shrink-0">
                   <Award className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
                 </div>
