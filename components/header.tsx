@@ -131,8 +131,8 @@ export function Header() {
             >
               <div className="relative">
                 <div
-                  className="w-10 h-10 lg:w-11 lg:h-11 rounded-xl overflow-hidden
-                              ring-1 ring-[#C9A84C]/30 group-hover:ring-[#C9A84C]/60
+                  className="w-12 h-12 lg:w-12 lg:h-12 rounded-xl overflow-hidden
+                              
                               transition-all duration-300 group-hover:scale-105"
                 >
                   <img
@@ -140,11 +140,12 @@ export function Header() {
                     alt=""
                     className="w-full h-full object-cover"
                   />
+                  
                 </div>
                 {/* Online indicator */}
-                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full
+                {/* <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full
                                  bg-emerald-400 border-2 border-[#060D26]
-                                 animate-pulse" />
+                                 animate-pulse" /> */}
               </div>
 
               {/* Word mark — visible on all screen sizes */}
@@ -156,7 +157,7 @@ export function Header() {
                   Vimala
                 </p>
                 <p className="text-[8px] sm:text-[9px] font-semibold tracking-[0.12em] sm:tracking-[0.15em] uppercase text-[#C9A84C]">
-                  School of Excellence
+                  Matric Higher Secondary School
                 </p>
               </div>
             </Link>

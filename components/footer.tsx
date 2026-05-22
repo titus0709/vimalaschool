@@ -121,7 +121,7 @@ export function Footer() {
       {/* Main Footer */}
       <div className="relative py-14 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
             {/* Brand */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -158,7 +158,7 @@ export function Footer() {
                   </p>
 
                   <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80 sm:text-[11px]">
-                    School of Excellence
+                    Matric Higher Secondary School
                   </p>
                 </div>
               </Link>
@@ -219,7 +219,7 @@ export function Footer() {
             </motion.div>
 
             {/* Academics */}
-            <motion.div
+            {/* <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -243,7 +243,7 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </motion.div> */}
 
             {/* Contact */}
             <motion.div
@@ -305,7 +305,7 @@ export function Footer() {
             School. All rights reserved.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-5 text-xs text-white/50 sm:text-sm">
+          {/* <div className="flex flex-wrap items-center justify-center gap-5 text-xs text-white/50 sm:text-sm">
             <Link
               href="#"
               className="transition-colors duration-300 hover:text-white"
@@ -319,7 +319,7 @@ export function Footer() {
             >
               Terms of Service
             </Link>
-          </div>
+          </div> */}
         </div>
       </div>
     </footer>
