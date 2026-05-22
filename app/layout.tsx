@@ -15,12 +15,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Vimala Convent School | Admissions Open 2026',
-  description: 'Vimala Convent School - A premier Christian convent school offering quality education from Pre-KG to Higher Secondary with a focus on academic excellence, moral values, and holistic development.',
-  keywords: 'Vimala Convent School, Christian school, convent school, admissions 2026, quality education, moral values, holistic development',
+  title: 'Vimala Mat Hr Sec School | Admissions Open 2026',
+  description: 'Vimala Mat Hr Sec School - A school offering quality education from Pre-KG to Higher Secondary with a focus on academic excellence, moral values, and holistic development.',
+  keywords: 'Vimala Mat Hr Sec School, Schools in Chennimalai, admissions 2026, Best school in chennimalai, School in chennimalai, holistic development',
   openGraph: {
-    title: 'Vimala Convent School | Admissions Open 2026',
-    description: 'A premier Christian convent school offering quality education with a focus on academic excellence and moral values.',
+    title: 'Vimala Mat Hr Sec School | Admissions Open 2026',
+    description: 'A school offering quality education with a focus on academic excellence and moral values.',
     type: 'website',
   },
 }

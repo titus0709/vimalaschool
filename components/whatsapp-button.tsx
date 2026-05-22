@@ -4,7 +4,7 @@ import { MessageCircle } from "lucide-react"
 import wa from "@/assets/whatsappLogo.png"
 
 export function WhatsAppButton() {
-  const phoneNumber = "+917810084349" // Replace with actual phone number
+  const phoneNumber = "+919443652988" // Replace with actual phone number
   const message = "Hello! I would like to inquire about admissions at Vimala School."
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`
 

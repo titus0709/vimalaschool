@@ -72,7 +72,7 @@ Phone Number: ${formData.phone}
 
 I would like to inquire about admissions.`;
 
-  const whatsappURL = `https://wa.me/917810084349?text=${encodeURIComponent(
+  const whatsappURL = `https://wa.me/919443652988?text=${encodeURIComponent(
     message
   )}`;
 
@@ -257,7 +257,7 @@ I would like to inquire about admissions.`;
                 </p>
 
                 <a
-                  href="tel:+916382127346"
+                  href="tel:+919443652988"
                   className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#2F6FB3]"
                 >
                   +91 63821 27346
@@ -282,7 +282,7 @@ I would like to inquire about admissions.`;
                 </p>
 
                 <a
-                  href="https://wa.me/917810084349"
+                  href="https://wa.me/919443652988"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#25D366]"
