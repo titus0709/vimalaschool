@@ -47,7 +47,7 @@ export default function RootLayout({
     <html lang="en" className={`${poppins.variable} ${inter.variable} bg-background`}>
       <body className="font-sans antialiased">
         {children}
-        <GoogleAnalytics gaId="G-414316282" />
+        <GoogleAnalytics gaId="G-4CF3QX6RGS" />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
