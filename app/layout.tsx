@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Poppins, Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
+import { GoogleAnalytics } from '@next/third-parties/google';
 
 const poppins = Poppins({ 
   subsets: ["latin"],
@@ -14,16 +15,28 @@ const inter = Inter({
   variable: '--font-sans'
 });
 
+
+
 export const metadata: Metadata = {
-  title: 'Vimala Mat Hr Sec School | Admissions Open 2026',
-  description: 'Vimala Mat Hr Sec School - A school offering quality education from Pre-KG to Higher Secondary with a focus on academic excellence, moral values, and holistic development.',
-  keywords: 'Vimala Mat Hr Sec School, Schools in Chennimalai, admissions 2026, Best school in chennimalai, School in chennimalai, holistic development',
+  title: 'Vimala Matric Higher Secondary School | Chennimalai, Erode',
+  description:
+    'Vimala Matric Higher Secondary School in Thoppupalayam, Chennimalai – Uthukuli Road, Erode. Quality education from KG to Class 12 in a nurturing environment.',
+  keywords: [
+    'Vimala Matric School Chennimalai',
+    'best school in Erode',
+    'matric school Thoppupalayam',
+    'higher secondary school Erode',
+    'school admission Chennimalai 2025',
+  ],
   openGraph: {
-    title: 'Vimala Mat Hr Sec School | Admissions Open 2026',
-    description: 'A school offering quality education with a focus on academic excellence and moral values.',
+    title: 'Vimala Matric Higher Secondary School',
+    description: 'Quality education in Chennimalai, Erode, Tamil Nadu.',
+    url: 'https://www.vimalaschool.in',
+    siteName: 'Vimala Matric Higher Secondary School',
+    locale: 'en_IN',
     type: 'website',
   },
-}
+};
 
 export default function RootLayout({
   children,
@@ -34,6 +47,7 @@ export default function RootLayout({
     <html lang="en" className={`${poppins.variable} ${inter.variable} bg-background`}>
       <body className="font-sans antialiased">
         {children}
+        <GoogleAnalytics gaId="G-414316282" />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

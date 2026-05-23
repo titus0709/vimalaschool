@@ -29,6 +29,10 @@ import learning6 from "@/assets/campuslife/classroom2.jpeg"
 import spiritual from "@/assets/campuslife/spiritual.jpeg"
 import campus4 from "@/assets/campuslife/campus01.jpeg"
 import campus5 from "@/assets/campuslife/campus02.jpeg"
+import arts from "@/assets/arts.jpeg";
+import arts2 from "@/assets/arts2.jpeg";
+import arts3 from "@/assets/arts3.jpeg";
+import sslc from "@/assets/sslc.jpeg";
 
 const galleryImages = [
   {
@@ -100,6 +104,26 @@ const galleryImages = [
     src: events,
     alt: "BlackThunder Visit",
     category: "Events",
+  },
+  {
+    src: arts,
+    alt: "Arts competition",
+    category: "Events",
+  },
+  {
+    src: arts2,
+    alt: "Arts competition",
+    category: "Events",
+  },
+  {
+    src: arts3,
+    alt: "Arts competition",
+    category: "Events",
+  },
+  {
+    src: sslc,
+    alt: "SSLC Toppers",
+    category: "Learning",
   },
   {
     src: events5,
