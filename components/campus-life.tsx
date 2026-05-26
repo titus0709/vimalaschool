@@ -33,6 +33,7 @@ import arts from "@/assets/arts.jpeg";
 import arts2 from "@/assets/arts2.jpeg";
 import arts3 from "@/assets/arts3.jpeg";
 import sslc from "@/assets/sslc.jpeg";
+import hsc from "@/assets/hsc.jpeg";
 
 const galleryImages = [
   {
@@ -119,6 +120,11 @@ const galleryImages = [
     src: arts3,
     alt: "Arts competition",
     category: "Events",
+  },
+  {
+    src: hsc,
+    alt: "HSC Toppers",
+    category: "Learning",
   },
   {
     src: sslc,
