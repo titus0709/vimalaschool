@@ -305,21 +305,21 @@ export function Footer() {
             School. All rights reserved.
           </p>
 
-          {/* <div className="flex flex-wrap items-center justify-center gap-5 text-xs text-white/50 sm:text-sm">
-            <Link
+          <div className="flex flex-wrap items-center justify-center gap-5 text-xs text-white/50 sm:text-sm">
+            {/* <Link
               href="#"
               className="transition-colors duration-300 hover:text-white"
             >
               Privacy Policy
-            </Link>
+            </Link> */}
 
             <Link
-              href="#"
-              className="transition-colors duration-300 hover:text-white"
+              href="https://webonrock.com" target="_blank" rel="noopener noreferrer"
+              className="transition-colors duration-300 text-white/90 hover:text-white"
             >
-              Terms of Service
+              Website by Webonrock
             </Link>
-          </div> */}
+          </div>
         </div>
       </div>
     </footer>
