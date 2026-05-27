@@ -317,7 +317,7 @@ export function Footer() {
               href="https://webonrock.com" target="_blank" rel="noopener noreferrer"
               className="transition-colors duration-300 text-white/90 hover:text-white"
             >
-              Website by Webonrock
+              Website by WebonRock
             </Link>
           </div>
         </div>
