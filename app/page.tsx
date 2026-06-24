@@ -11,6 +11,7 @@ import { Footer } from "@/components/footer"
 import PrincipalMessage from "@/components/Principalmessage";
 import { StickyApplyButton } from "@/components/sticky-apply-button"
 import { WhatsAppButton } from "@/components/whatsapp-button"
+import { VideoSection } from "@/components/videoSection";
 
 export default function Home() {
   return (
@@ -23,7 +24,7 @@ export default function Home() {
       <PrincipalMessage/>
       <Academics />
       <CampusLife />
-      
+      <VideoSection />
       <AdmissionProcess />
       <ContactAdmissions />
       <Footer />
