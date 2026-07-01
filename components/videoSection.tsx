@@ -32,6 +32,13 @@ const videos: Video[] = [
     duration: "2:24",
     meta: "Events & Celebrations",
   },
+  {
+    id: "ZMgnZk_oAwM",
+    title: "SPL and ASPL Election",
+    tag: "Events",
+    duration: "1:31",
+    meta: "Students Election",
+  },
 //   {
 //     id: "LXb3EKWsInQ",
 //     title: "School Campus Tour",
