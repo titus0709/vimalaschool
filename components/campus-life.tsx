@@ -34,8 +34,38 @@ import arts2 from "@/assets/arts2.jpeg";
 import arts3 from "@/assets/arts3.jpeg";
 import sslc from "@/assets/sslc.jpeg";
 import hsc from "@/assets/hsc.jpeg";
+import competition from "@/assets/campuslife/competiton.jpeg";
+import competition2 from "@/assets/campuslife/competiton2.jpeg";
+import competition3 from "@/assets/campuslife/competiton3.jpeg";
+
 
 const galleryImages = [
+  
+  {
+    src: competition,
+    alt: "Wealth from Waste Competition",
+    category: "Events",
+  },
+  {
+    src: competition2,
+    alt: "Wealth from Waste Competition",
+    category: "Events",
+  },
+  {
+    src: competition3,
+    alt: "Wealth from Waste Competition",
+    category: "Events",
+  },
+  {
+    src: sport,
+    alt: "Achievement of Students in Sports",
+    category: "Sports",
+  },
+  {
+    src: sport2,
+    alt: "Karate Certificate",
+    category: "Sports",
+  },
   {
     src: lab,
     alt: "Science lab experiment",
@@ -191,10 +221,11 @@ const galleryImages = [
 const categories = [
   "Learning",
   "Campus",
+  "Events",
   "Sports",
   "Labs",
   "Spiritual",
-  "Events",
+  
 ]
 
 export function CampusLife() {
