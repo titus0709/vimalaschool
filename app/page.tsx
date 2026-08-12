@@ -20,10 +20,11 @@ export default function Home() {
       <Hero />
       <About />
       <Testimonials />
+      <CampusLife />
       <WhyChooseUs />
       <PrincipalMessage/>
       <Academics />
-      <CampusLife />
+      
       <VideoSection />
       <AdmissionProcess />
       <ContactAdmissions />
