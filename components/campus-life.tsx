@@ -28,6 +28,9 @@ import learning3 from "@/assets/aboutImg1.jpeg"
 import learning4 from "@/assets/aboutImg2.jpeg"
 import learning5 from "@/assets/campuslife/classroom.jpeg"
 import learning6 from "@/assets/campuslife/classroom2.jpeg"
+import learning7 from "@/assets/campuslife/rank-holders.jpeg"
+
+
 import spiritual from "@/assets/campuslife/spiritual.jpeg"
 import campus4 from "@/assets/campuslife/campus01.jpeg"
 import campus5 from "@/assets/campuslife/campus02.jpeg"
@@ -173,6 +176,11 @@ const galleryImages = [
     alt: "Vaccination Program",
     category: "Events",
   },
+   {
+    src: learning7,
+    alt: "Rank Holders",
+    category: "Learning",
+  },
   {
     src: learning,
     alt: "Learning environment",
@@ -203,6 +211,7 @@ const galleryImages = [
     alt: "Class Activities",
     category: "Learning",
   },
+ 
   {
     src: spiritual,
     alt: "Spiritual Activity",

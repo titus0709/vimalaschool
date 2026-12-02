@@ -12,6 +12,13 @@ interface Video {
 
 const videos: Video[] = [
   {
+    id: "NOymXnaXEqc",
+    title: "Karate Competition Winners 2026",
+    tag: "Events",
+    duration: "0:30",
+    meta: "Extracurricular & Fun",
+  },
+  {
     id: "ol6zIlPenrQ",
     title: "Friday Activities & Fun Moments",
     tag: "Events",
