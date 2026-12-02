@@ -379,6 +379,7 @@ export function VideoSection() {
             </div>
           ))}
         </div>
+        
 
         {/* Video Grid */}
         <div
